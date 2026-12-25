@@ -1,0 +1,15 @@
+<Project>
+  <!-- إعدادات مشتركة لجميع مشاريع الحل -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- التحذيرات ظاهرة لكنها لا توقف البناء — نشدّدها بعد استقرار الكود (مهمة لاحقة) -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <Company>DeepCleaner</Company>
+    <Product>DeepCleaner</Product>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+</Project>

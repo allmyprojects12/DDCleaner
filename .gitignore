@@ -1,0 +1,17 @@
+## Visual Studio / .NET
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+artifacts/
+TestResults/
+*.DotSettings.user
+
+## نتائج وأدوات
+*.log
+quarantine-log.jsonl
+
+## ملفات المطور الخاصة — لا تُرفع للمستودع أبدًا
+dev-notes.txt
+*.private.txt
