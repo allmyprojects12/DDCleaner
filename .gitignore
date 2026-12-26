@@ -15,3 +15,4 @@ quarantine-log.jsonl
 ## ملفات المطور الخاصة — لا تُرفع للمستودع أبدًا
 dev-notes.txt
 *.private.txt
+nuget.config
