@@ -1,0 +1,37 @@
+[
+  {
+    "id": "browser.chrome-cache",
+    "name": "كاش Google Chrome",
+    "safety": "caution",
+    "reason": "كاش المتصفح يُعاد تنزيله — لكن الحذف يبطئ أول زيارة للمواقع. لا نلمس ملفات تعريف الارتباط أو كلمات المرور إطلاقًا",
+    "targets": [
+      { "path": "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Cache", "ageDays": 7 },
+      { "path": "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Code Cache", "ageDays": 7 }
+    ],
+    "exclude": [ "Cookies", "Login Data", "Web Data", "History", "Bookmarks" ],
+    "inUsePolicy": "skip"
+  },
+  {
+    "id": "browser.edge-cache",
+    "name": "كاش Microsoft Edge",
+    "safety": "caution",
+    "reason": "كاش المتصفح يُعاد تنزيله — لا نلمس بيانات تسجيل الدخول أو المفضلة",
+    "targets": [
+      { "path": "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Cache", "ageDays": 7 },
+      { "path": "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Code Cache", "ageDays": 7 }
+    ],
+    "exclude": [ "Cookies", "Login Data", "Web Data", "History", "Bookmarks" ],
+    "inUsePolicy": "skip"
+  },
+  {
+    "id": "browser.firefox-cache2",
+    "name": "كاش Mozilla Firefox",
+    "safety": "caution",
+    "reason": "كاش المتصفح يُعاد تنزيله — لا نلمس profiles أو كلمات المرور",
+    "targets": [
+      { "path": "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2", "ageDays": 7 }
+    ],
+    "exclude": [ "cookies.sqlite", "logins.json", "places.sqlite", "key4.db" ],
+    "inUsePolicy": "skip"
+  }
+]

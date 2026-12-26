@@ -16,3 +16,4 @@ quarantine-log.jsonl
 dev-notes.txt
 *.private.txt
 nuget.config
+nuget.config

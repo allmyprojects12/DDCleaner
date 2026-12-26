@@ -1,0 +1,38 @@
+[
+  {
+    "id": "windows.user-temp",
+    "name": "الملفات المؤقتة للمستخدم (%TEMP%)",
+    "safety": "safe",
+    "reason": "كاش وملفات مؤقتة يُعاد إنشاؤها عند الحاجة — الحذف الآمن للملفات الأقدم من يومين",
+    "targets": [
+      { "path": "%TEMP%", "ageDays": 2 }
+    ],
+    "exclude": [ "*.download", "*.crdownload", "*.part", "*.tmp.lock" ],
+    "inUsePolicy": "skip"
+  },
+  {
+    "id": "windows.system-temp",
+    "name": "الملفات المؤقتة للنظام (Windows\\Temp)",
+    "safety": "safe",
+    "allowUnderProtected": true,
+    "reason": "مجلد مؤقت رسمي للنظام — الحذف آمن للملفات الأقدم من 3 أيام (استثناء مدقق في قائمة Never-Delete)",
+    "targets": [
+      { "path": "%WINDIR%\\Temp", "ageDays": 3 }
+    ],
+    "exclude": [],
+    "inUsePolicy": "skip"
+  },
+  {
+    "id": "windows.memory-dumps",
+    "name": "ملفات أخطاء الذاكرة (Crash Dumps)",
+    "safety": "safe",
+    "allowUnderProtected": true,
+    "reason": "ملفات تحليل أخطاء — تُستخدم فقط عند إرسالها للدعم؛ حذفها آمن إن لم تكن قيد التحليل",
+    "targets": [
+      { "path": "%LOCALAPPDATA%\\CrashDumps", "ageDays": 14 },
+      { "path": "%WINDIR%\\Minidump", "ageDays": 14 }
+    ],
+    "exclude": [],
+    "inUsePolicy": "skip"
+  }
+]

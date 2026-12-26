@@ -1,0 +1,24 @@
+[
+  {
+    "id": "dev.npm-cache",
+    "name": "كاش npm",
+    "safety": "safe",
+    "reason": "كاش حزم npm يُعاد تنزيله تلقائيًا عند الحاجة",
+    "targets": [
+      { "path": "%LOCALAPPDATA%\\npm-cache", "ageDays": 30 }
+    ],
+    "exclude": [],
+    "inUsePolicy": "skip"
+  },
+  {
+    "id": "dev.pip-cache",
+    "name": "كاش pip",
+    "safety": "safe",
+    "reason": "كاش حزم بايثون يُعاد تنزيله عند الحاجة",
+    "targets": [
+      { "path": "%LOCALAPPDATA%\\pip\\cache", "ageDays": 30 }
+    ],
+    "exclude": [],
+    "inUsePolicy": "skip"
+  }
+]
