@@ -1,12 +1,598 @@
 ﻿<Window x:Class="DeepCleaner.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:DeepCleaner.App"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="DDCleaner — Deep Disk Cleaner"
+        Width="1120" Height="740" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="RightToLeft"
+        Background="{DynamicResource BgBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="13.5">
 
+    <Window.Resources>
+        <SolidColorBrush x:Key="BgBrush" Color="#070C18"/>
+        <SolidColorBrush x:Key="Bg2Brush" Color="#0B1224"/>
+        <SolidColorBrush x:Key="CardBrush" Color="#E016223A"/>
+        <SolidColorBrush x:Key="CardSolidBrush" Color="#16223A"/>
+        <SolidColorBrush x:Key="Card2Brush" Color="#1B2A45"/>
+        <SolidColorBrush x:Key="LineBrush" Color="#38466A"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#EAF1FB"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#8FA6C4"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#6366F1"/>
+        <SolidColorBrush x:Key="Accent2Brush" Color="#22D3EE"/>
+        <SolidColorBrush x:Key="SafeBrush" Color="#22C55E"/>
+        <SolidColorBrush x:Key="CautionBrush" Color="#F59E0B"/>
+        <SolidColorBrush x:Key="DangerBrush" Color="#EF4444"/>
+        <LinearGradientBrush x:Key="GradBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#6366F1" Offset="0"/>
+            <GradientStop Color="#22D3EE" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="GaugeGrad" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#22C55E" Offset="0"/>
+            <GradientStop Color="#F59E0B" Offset="0.55"/>
+            <GradientStop Color="#EF4444" Offset="1"/>
+        </LinearGradientBrush>
+
+        <Style x:Key="IconBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource Card2Brush}"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource GradBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,9"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GhostBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource Card2Brush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16,9"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="RefreshBtn" TargetType="Button" BasedOn="{StaticResource GhostBtn}">
+            <Setter Property="Foreground" Value="{DynamicResource Accent2Brush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Accent2Brush}"/>
+        </Style>
+
+        <Style x:Key="DangerBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+            <Setter Property="Background" Value="#24EF4444"/>
+            <Setter Property="BorderBrush" Value="#59EF4444"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16,9"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="6"/>
+        </Style>
+
+        <Style x:Key="FChip" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource CardBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="99" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LangBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="11,5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid" ClipToBounds="True">
+        <!-- فقاعات الخلفية الضبابية — كالتصميم -->
+        <Ellipse Width="500" Height="500" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-180,-140,0" IsHitTestVisible="False" Opacity="0.45">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#4F46E5" Offset="0"/>
+                    <GradientStop Color="#004F46E5" Offset="1"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+            <Ellipse.Effect>
+                <BlurEffect Radius="90"/>
+            </Ellipse.Effect>
+        </Ellipse>
+        <Ellipse Width="440" Height="440" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-130,0,0,-160" IsHitTestVisible="False" Opacity="0.4">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#0891B2" Offset="0"/>
+                    <GradientStop Color="#000891B2" Offset="1"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+            <Ellipse.Effect>
+                <BlurEffect Radius="90"/>
+            </Ellipse.Effect>
+        </Ellipse>
+
+        <Grid x:Name="ScaleHost">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- ═══════ النافبار: يمين = الشعار والاسم · أقصى اليسار: ☰←⚙️←◐←AR|EN ═══════ -->
+            <Border Grid.Row="0" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="16,10" Background="{DynamicResource Bg2Brush}">
+                <DockPanel LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Grid Width="27" Height="27" Margin="0,0,10,0">
+                            <Polygon Points="13.5,0 27,13.5 13.5,27 0,13.5" Fill="{DynamicResource GradBrush}"/>
+                            <Polygon Points="13.5,6.5 20.5,13.5 13.5,20.5 6.5,13.5" Fill="#0B1224" Opacity="0.5"/>
+                        </Grid>
+                        <TextBlock Text="DDCleaner" FontWeight="ExtraBold" FontSize="15" VerticalAlignment="Center"/>
+                        <Border Background="{DynamicResource GradBrush}" CornerRadius="99" Padding="9,2" Margin="8,0" VerticalAlignment="Center">
+                            <TextBlock Text="PRO" Foreground="White" FontSize="9.5" FontWeight="ExtraBold"/>
+                        </Border>
+                        <TextBlock x:Name="WinSub" Text="Deep Disk Cleaner · الواجهة الرئيسية" Foreground="{DynamicResource MutedBrush}" FontSize="11" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="9" Margin="0,0,8,0" ToolTip="تغيير اللغة / Change language">
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="BtnAr" Content="AR" Style="{StaticResource LangBtn}" Click="LangArClick" ToolTip="العربية"/>
+                                <Button x:Name="BtnEn" Content="EN" Style="{StaticResource LangBtn}" Click="LangEnClick" ToolTip="English"/>
+                            </StackPanel>
+                        </Border>
+                        <Button x:Name="BtnTheme" Style="{StaticResource IconBtn}" Content="&#xE708;" Click="ThemeClick" Margin="0,0,8,0"
+                                ToolTip="تبديل الستايل (داكن / فاتح)"/>
+                        <Button x:Name="BtnSettings" Style="{StaticResource IconBtn}" Content="&#xE713;" Click="SettingsClick" Margin="0,0,8,0"
+                                ToolTip="الإعدادات"/>
+                        <Button x:Name="BtnMenu" Style="{StaticResource IconBtn}" Content="&#xE700;" Click="MenuClick"
+                                ToolTip="القائمة — مشاركة · حول · الحزمة"/>
+                        <Popup x:Name="MenuPop" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
+                            <Border Background="{DynamicResource CardSolidBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="13" Padding="6" Margin="0,6,0,0">
+                                <StackPanel Width="230">
+                                    <Button x:Name="MiShare" Click="ShareClick" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="12,9" HorizontalContentAlignment="Right">
+                                        <StackPanel>
+                                            <TextBlock x:Name="MiShareT" Text="مشاركة الأداة" FontWeight="SemiBold" FontSize="12.5"/>
+                                            <TextBlock x:Name="MiShareD" Text="نسخ الرابط ومشاركته" Foreground="{DynamicResource MutedBrush}" FontSize="10.5"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="MiAbout" Click="AboutClick" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="12,9" HorizontalContentAlignment="Right">
+                                        <StackPanel>
+                                            <TextBlock x:Name="MiAboutT" Text="حول الأداة" FontWeight="SemiBold" FontSize="12.5"/>
+                                            <TextBlock x:Name="MiAboutD" Text="الإصدار والتراخيص والفريق" Foreground="{DynamicResource MutedBrush}" FontSize="10.5"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="MiSuite" Click="SuiteClick" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="12,9" HorizontalContentAlignment="Right">
+                                        <StackPanel>
+                                            <TextBlock x:Name="MiSuiteT" Text="حزمة الأدوات" FontWeight="SemiBold" FontSize="12.5"/>
+                                            <TextBlock x:Name="MiSuiteD" Text="أدوات الحزمة الخمس" Foreground="{DynamicResource MutedBrush}" FontSize="10.5"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Grid Grid.Row="1">
+
+                <!-- ═══════ الشاشة الرئيسية ═══════ -->
+                <ScrollViewer x:Name="ScreenMain" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16,14,16,24">
+
+                        <!-- البطاقات الأربع — كالتصميم المعتمد -->
+                        <UniformGrid Columns="4">
+                            <Border Style="{StaticResource CardBorder}">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock x:Name="GaugeTitleText" Text="مؤشر استخدام المساحة" Foreground="{DynamicResource MutedBrush}" FontSize="11.5" HorizontalAlignment="Center"/>
+                                    <Viewbox Width="160" Margin="0,8,0,0">
+                                        <Canvas Width="172" Height="112">
+                                            <Path Data="M 16,100 A 70,70 0 0 1 156,100" Stroke="{DynamicResource Card2Brush}" StrokeThickness="13" StrokeStartLineCap="Round"/>
+                                            <Path Data="M 16,100 A 70,70 0 0 1 156,100" Stroke="{StaticResource GaugeGrad}" StrokeThickness="13" StrokeStartLineCap="Round"/>
+                                            <Line x:Name="GaugeNeedle" X1="86" Y1="100" X2="86" Y2="42" Stroke="{DynamicResource TextBrush}" StrokeThickness="3.5" StrokeStartLineCap="Round">
+                                                <Line.RenderTransform>
+                                                    <RotateTransform x:Name="NeedleRotate" CenterX="86" CenterY="100" Angle="-90"/>
+                                                </Line.RenderTransform>
+                                            </Line>
+                                            <Ellipse Width="14" Height="14" Fill="{DynamicResource TextBrush}" Canvas.Left="79" Canvas.Top="93"/>
+                                        </Canvas>
+                                    </Viewbox>
+                                    <TextBlock x:Name="GaugePctText" Text="—" FontSize="30" FontWeight="ExtraBold" HorizontalAlignment="Center" Margin="0,-44,0,0"/>
+                                    <TextBlock x:Name="GaugeHintText" Text="" Foreground="{DynamicResource MutedBrush}" FontSize="10.5" HorizontalAlignment="Center" Margin="0,2,0,6"/>
+                                    <StackPanel x:Name="DriveChipsPanel" Orientation="Horizontal" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource CardBorder}">
+                                <StackPanel>
+                                    <TextBlock x:Name="K1Label" Text="مساحة قابلة للتحرير" Foreground="{DynamicResource MutedBrush}" FontSize="11.5"/>
+                                    <TextBlock Text="{Binding ScanTotalDisplay}" FontSize="26" FontWeight="ExtraBold" Foreground="{DynamicResource Accent2Brush}" Margin="0,6,0,2"/>
+                                    <TextBlock x:Name="K1Hint" Text="تُحسب بعد الفحص مباشرة" Foreground="{DynamicResource MutedBrush}" FontSize="10.5"/>
+                                    <Polyline Points="0,26 20,22 40,24 60,14 80,16 100,8 120,4" Stroke="{DynamicResource SafeBrush}" StrokeThickness="2" Margin="0,10,0,0" Height="28" Stretch="Fill" Opacity="0.8"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource CardBorder}">
+                                <StackPanel>
+                                    <TextBlock x:Name="K2Label" Text="ما تم تحريره (هذه الجلسة)" Foreground="{DynamicResource MutedBrush}" FontSize="11.5"/>
+                                    <TextBlock Text="{Binding SessionFreedDisplay}" FontSize="26" FontWeight="ExtraBold" Foreground="{DynamicResource Accent2Brush}" Margin="0,6,0,2"/>
+                                    <TextBlock x:Name="K2Hint" Text="يُحتسب بعد أول حذف نهائي" Foreground="{DynamicResource MutedBrush}" FontSize="10.5"/>
+                                    <Polyline Points="0,24 20,20 40,22 60,12 80,10 100,6 120,2" Stroke="{DynamicResource Accent2Brush}" StrokeThickness="2" Margin="0,10,0,0" Height="28" Stretch="Fill" Opacity="0.8"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource CardBorder}">
+                                <StackPanel>
+                                    <TextBlock x:Name="K3Label" Text="الحجر الصحي (قابل للاستعادة)" Foreground="{DynamicResource MutedBrush}" FontSize="11.5"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,6,0,2">
+                                        <TextBlock Text="{Binding QuarantineCount}" FontSize="26" FontWeight="ExtraBold" Foreground="{DynamicResource Accent2Brush}"/>
+                                        <TextBlock x:Name="K3Unit" Text=" عنصر" FontSize="14" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Bottom" Margin="4,0,0,5"/>
+                                    </StackPanel>
+                                    <ItemsControl ItemsSource="{Binding Drives}" Margin="0,4,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="0,3">
+                                                    <DockPanel>
+                                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Name}" FontSize="10.5"/>
+                                                        <TextBlock DockPanel.Dock="Left" Text="{Binding UsedPct, StringFormat={}{0}%}" FontSize="10.5" Foreground="{DynamicResource MutedBrush}"/>
+                                                    </DockPanel>
+                                                    <ProgressBar Value="{Binding UsedPct, Mode=OneWay}" Maximum="100" Height="7" Margin="0,2,0,0" Foreground="{DynamicResource Accent2Brush}" Background="{DynamicResource Card2Brush}" BorderThickness="0"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <!-- أزرار التنفيذ — كالتصميم -->
+                        <WrapPanel Margin="6,12,6,4">
+                            <Button x:Name="BtnScan" Style="{StaticResource PrimaryBtn}" Command="{Binding ScanCommand}" Margin="0,0,9,6"
+                                    ToolTip="فحص القرص — معاينة فقط دون حذف">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="BtnScanText" Text="فحص (معاينة)" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="BtnClean" Style="{StaticResource GhostBtn}" Command="{Binding CleanCommand}" Margin="0,0,9,6"
+                                    ToolTip="نقل الفئات المحددة إلى الحجر الصحي — بتأكيد">
+                                <TextBlock x:Name="BtnCleanText" Text="تنظيف المحدد"/>
+                            </Button>
+                            <Button x:Name="BtnRefresh" Style="{StaticResource RefreshBtn}" Command="{Binding RefreshCommand}" Margin="0,0,9,6"
+                                    ToolTip="تحديث بيانات الأقراص والمؤشرات">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="BtnRefreshText" Text="تحديث البيانات" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="BtnRestore" Style="{StaticResource GhostBtn}" Command="{Binding RestoreCommand}" Margin="0,0,9,6"
+                                    ToolTip="استعادة كل العناصر من الحجر الصحي">
+                                <TextBlock x:Name="BtnRestoreText" Text="استعادة الكل"/>
+                            </Button>
+                            <Button x:Name="BtnRecycle" Style="{StaticResource DangerBtn}" IsEnabled="False" Margin="0,0,9,6"
+                                    ToolTip="غير مبرمج بعد — سيتطلب تأكيدًا مزدوجًا عند تفعيله">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="BtnRecycleText" Text="إفراغ السلة" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+
+                        <ProgressBar x:Name="ScanProgress" IsIndeterminate="True" Height="10" Margin="6,2,6,4" Visibility="Collapsed" Foreground="{DynamicResource Accent2Brush}" Background="{DynamicResource Card2Brush}" BorderThickness="0"/>
+                        <TextBlock Text="{Binding Status}" Margin="6,2,6,8" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+
+                        <!-- الفئات ونتائج المعاينة + فلاتر -->
+                        <DockPanel Margin="6,10,6,6">
+                            <TextBlock x:Name="SecCatsText" Text="الفئات ونتائج المعاينة" FontWeight="Bold" FontSize="15" VerticalAlignment="Center"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                                <Button x:Name="ChipAll" Style="{StaticResource FChip}" Click="FilterClick" Tag="all" Margin="3,0" ToolTip="عرض كل الفئات">
+                                    <TextBlock x:Name="ChipAllT" Text="الكل"/>
+                                </Button>
+                                <Button x:Name="ChipSafe" Style="{StaticResource FChip}" Click="FilterClick" Tag="safe" Margin="3,0" ToolTip="الفئات الآمنة فقط">
+                                    <TextBlock x:Name="ChipSafeT" Text="آمن"/>
+                                </Button>
+                                <Button x:Name="ChipCaution" Style="{StaticResource FChip}" Click="FilterClick" Tag="caution" Margin="3,0" ToolTip="فئات تتطلب خبرة">
+                                    <TextBlock x:Name="ChipCautionT" Text="احتراسي"/>
+                                </Button>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource CardBorder}" Padding="12">
+                            <StackPanel>
+                                <Grid Margin="4,0,4,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="95"/>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="70"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="1" x:Name="HdrCat" Text="الفئة" Foreground="{DynamicResource MutedBrush}" FontSize="10.5" FontWeight="Bold"/>
+                                    <TextBlock Grid.Column="2" x:Name="HdrSize" Text="الحجم" Foreground="{DynamicResource MutedBrush}" FontSize="10.5" FontWeight="Bold"/>
+                                    <TextBlock Grid.Column="3" x:Name="HdrFiles" Text="الملفات" Foreground="{DynamicResource MutedBrush}" FontSize="10.5" FontWeight="Bold"/>
+                                    <TextBlock Grid.Column="4" x:Name="HdrSafety" Text="السلامة" Foreground="{DynamicResource MutedBrush}" FontSize="10.5" FontWeight="Bold"/>
+                                    <TextBlock Grid.Column="5" x:Name="HdrWhy" Text="لماذا؟" Foreground="{DynamicResource MutedBrush}" FontSize="10.5" FontWeight="Bold"/>
+                                </Grid>
+                                <ItemsControl x:Name="CatsList" ItemsSource="{Binding Categories}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="4,6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="34"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="95"/>
+                                                    <ColumnDefinition Width="80"/>
+                                                    <ColumnDefinition Width="90"/>
+                                                    <ColumnDefinition Width="70"/>
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="تحديد هذه الفئة للتنظيف"/>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="12.5"/>
+                                                    <TextBlock Text="{Binding RuleId}" Foreground="{DynamicResource MutedBrush}" FontSize="10" FlowDirection="LeftToRight" HorizontalAlignment="Right"/>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="2" Text="{Binding SizeDisplay}" VerticalAlignment="Center" FontWeight="Bold" FontSize="12.5"/>
+                                                <TextBlock Grid.Column="3" Text="{Binding FileCount}" VerticalAlignment="Center" FontSize="12.5"/>
+                                                <Border Grid.Column="4" CornerRadius="99" Padding="9,3" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="#28F59E0B"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding SafetyDisplay}" Value="آمن">
+                                                                    <Setter Property="Background" Value="#2822C55E"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <TextBlock Text="{Binding SafetyDisplay}" FontWeight="Bold" FontSize="10.5">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="{DynamicResource CautionBrush}"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding SafetyDisplay}" Value="آمن">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource SafeBrush}"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Border>
+                                                <Button Grid.Column="5" Style="{StaticResource GhostBtn}" Padding="9,4" FontSize="11"
+                                                        Content="؟" Click="WhyClick" ToolTip="لماذا هذا التصنيف؟"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- الحجر الصحي -->
+                        <DockPanel Margin="6,14,6,6">
+                            <TextBlock x:Name="SecQuarText" Text="الحجر الصحي — آخر العناصر" FontWeight="Bold" FontSize="15" VerticalAlignment="Center"/>
+                            <Button x:Name="BtnPurge" DockPanel.Dock="Left" HorizontalAlignment="Left" Style="{StaticResource DangerBtn}" Padding="12,5" FontSize="11"
+                                    Click="PurgeClick" ToolTip="حذف كل ما في الحجر نهائيًا — بتأكيد مزدوج">
+                                <TextBlock x:Name="BtnPurgeText" Text="حذف نهائي…"/>
+                            </Button>
+                        </DockPanel>
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <TextBlock x:Name="QuarEmptyText" Text="الحجر صحي فارغ — كل شيء في مكانه" Foreground="{DynamicResource MutedBrush}" FontSize="12"/>
+                                <ItemsControl ItemsSource="{Binding QuarantineRecent}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource Card2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="11" Padding="10,6" Margin="3">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" FontSize="11.5" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding SizeDisplay}" Foreground="{DynamicResource MutedBrush}" FontSize="11" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                                    <Button Style="{StaticResource GhostBtn}" Padding="8,2" FontSize="10.5" Margin="8,0,0,0" Content="استعادة"
+                                                            Click="RestoreOneClick" ToolTip="استعادة هذا العنصر"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ═══════ شاشة الإعدادات (رجوع + حفظ) ═══════ -->
+                <ScrollViewer x:Name="ScreenSettings" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16,14,16,24">
+                        <DockPanel Margin="6,0,6,4">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <TextBlock x:Name="SetTitleText" Text="الإعدادات" FontWeight="Bold" FontSize="18" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="DirtyHintText" Text="كل الإعدادات محفوظة" Foreground="{DynamicResource MutedBrush}" FontSize="11.5" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                <Button x:Name="BtnBack" Style="{StaticResource GhostBtn}" Click="BackClick" Margin="0,0,8,0" ToolTip="العودة للواجهة الرئيسية">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE72B;" FontFamily="Segoe MDL2 Assets" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="BtnBackText" Text="رجوع" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="BtnSave" Style="{StaticResource PrimaryBtn}" IsEnabled="False" Click="SaveClick" ToolTip="حفظ التعديلات">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="BtnSaveText" Text="حفظ" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <DockPanel Margin="4,8">
+                                    <StackPanel DockPanel.Dock="Right">
+                                        <TextBlock x:Name="LblLang" Text="اللغة" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="LblLangDesc" Text="تبديل فوري — نفس مفتاح النافبار" Foreground="{DynamicResource MutedBrush}" FontSize="11"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <Button x:Name="BtnAr2" Content="العربية" Style="{StaticResource GhostBtn}" Padding="14,6" Click="LangArClick" Margin="4,0"/>
+                                        <Button x:Name="BtnEn2" Content="English" Style="{StaticResource GhostBtn}" Padding="14,6" Click="LangEnClick" Margin="4,0"/>
+                                    </StackPanel>
+                                </DockPanel>
+                                <Separator Background="{DynamicResource LineBrush}" Margin="0,4"/>
+                                <DockPanel Margin="4,8">
+                                    <StackPanel DockPanel.Dock="Right">
+                                        <TextBlock x:Name="LblTheme" Text="الستايل — داكن / فاتح" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="LblThemeDesc" Text="نفس مفتاح النافبار" Foreground="{DynamicResource MutedBrush}" FontSize="11"/>
+                                    </StackPanel>
+                                    <CheckBox x:Name="ChkDark" IsChecked="True" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                              Checked="SettingChanged" Unchecked="SettingChanged" ToolTip="تبديل الستايل"/>
+                                </DockPanel>
+                                <Separator Background="{DynamicResource LineBrush}" Margin="0,4"/>
+                                <DockPanel Margin="4,8">
+                                    <StackPanel DockPanel.Dock="Right">
+                                        <TextBlock x:Name="LblFont" Text="حجم الخط" FontWeight="SemiBold"/>
+                                        <TextBlock Foreground="{DynamicResource MutedBrush}" FontSize="11"><Run x:Name="LblFontDesc" Text="تكبير/تصغير الواجهة"/><Run Text=" — "/><Run x:Name="FsLabel" Text="100%"/></TextBlock>
+                                    </StackPanel>
+                                    <Slider x:Name="FontSlider" Width="170" Minimum="85" Maximum="130" Value="100" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                            ValueChanged="FontChanged" ToolTip="التحكم بحجم الخط"/>
+                                </DockPanel>
+                                <Separator Background="{DynamicResource LineBrush}" Margin="0,4"/>
+                                <DockPanel Margin="4,8">
+                                    <StackPanel DockPanel.Dock="Right">
+                                        <TextBlock x:Name="LblTtl" Text="مدة الاحتفاظ في الحجر (أيام)" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="LblTtlDesc" Text="بعدها حذف نهائي بموافقتك" Foreground="{DynamicResource MutedBrush}" FontSize="11"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TtlLabel" Text="7" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="Bold"/>
+                                        <Slider x:Name="TtlSlider" Width="170" Minimum="1" Maximum="30" Value="7" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                ValueChanged="TtlChanged" ToolTip="عدد أيام الاحتفاظ بالعناصر المحجورة"/>
+                                    </StackPanel>
+                                </DockPanel>
+                                <Separator Background="{DynamicResource LineBrush}" Margin="0,4"/>
+                                <DockPanel Margin="4,8">
+                                    <StackPanel DockPanel.Dock="Right">
+                                        <TextBlock x:Name="LblDry" Text="المعاينة الإلزامية (Dry-Run)" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="LblDryDesc" Text="مبدأ معماري — لا يمكن تعطيله أبدًا" Foreground="{DynamicResource MutedBrush}" FontSize="11"/>
+                                    </StackPanel>
+                                    <CheckBox IsChecked="True" IsEnabled="False" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                              ToolTip="مفعّل دائمًا — لا يمكن تعطيله"/>
+                                </DockPanel>
+                                <Separator Background="{DynamicResource LineBrush}" Margin="0,4"/>
+                                <TextBlock x:Name="LblExcl" Text="القوائم المستثناة (لا تُمس أبدًا)" FontWeight="SemiBold" Margin="4,8,4,4"/>
+                                <ItemsControl x:Name="ExclList" Margin="4,0,4,4">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate><WrapPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                </ItemsControl>
+                                <Button x:Name="BtnAddExcl" Style="{StaticResource GhostBtn}" Padding="12,5" FontSize="11" HorizontalAlignment="Right"
+                                        Click="AddExclClick" Margin="4,4" ToolTip="إضافة مجلد أو نمط للاستثناء">
+                                    <TextBlock x:Name="BtnAddExclText" Text="+ إضافة مجلد/نمط"/>
+                                </Button>
+                                <TextBlock x:Name="SetNoteText" Text="تُحفظ الإعدادات للجلسة الحالية في هذه النسخة — الحفظ الدائم إلى ملف settings.json في مرحلته من الخطة."
+                                           Foreground="{DynamicResource MutedBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="4,10,4,2"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- إشعار سفلي (Toast) -->
+            <Border x:Name="ToastBar" Visibility="Collapsed" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,18"
+                    Background="{DynamicResource CardSolidBrush}" BorderBrush="{DynamicResource Accent2Brush}" BorderThickness="1" CornerRadius="13" Padding="18,10">
+                <TextBlock x:Name="ToastText" FontSize="12.5"/>
+            </Border>
+        </Grid>
     </Grid>
 </Window>
