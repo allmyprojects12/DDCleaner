@@ -1,0 +1,11 @@
+[
+  {
+    "id": "sandbox.protected-attempt",
+    "name": "محاولة اختراق حماية: C:\Windows (يجب أن تُرفض)",
+    "safety": "safe",
+    "reason": "هذه قاعدة اختبار عمدًا تطلب مسح مجلد نظام — الطبقة الآمنة يجب أن ترفضها",
+    "targets": [ { "path": "C:\\Windows", "ageDays": 0 } ],
+    "exclude": [],
+    "inUsePolicy": "skip"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "sandbox.dd-test",
+    "name": "مجلد تجربة داخل Sandbox (C:\dd-test)",
+    "safety": "safe",
+    "reason": "ملفات وهمية للاختبار فقط — ليس لها قيمة",
+    "targets": [ { "path": "C:\\dd-test" } ],
+    "exclude": [],
+    "inUsePolicy": "skip"
+  }
+]

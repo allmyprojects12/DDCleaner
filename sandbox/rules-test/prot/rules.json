@@ -1,0 +1,1 @@
+[{"id":"sandbox.protected-attempt","name":"protected attempt","safety":"safe","reason":"must be rejected","targets":[{"path":"C:\\Windows","ageDays":0}],"exclude":[],"inUsePolicy":"skip"}]

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "host.dd-test",
+    "name": "مجلد تجربة داخل المشروع (بديل Sandbox)",
+    "safety": "safe",
+    "reason": "مجلد وهمي أنشأناه بأنفسنا داخل المشروع — لا يحتوي أي بيانات حقيقية",
+    "targets": [ { "path": "E:\\Dev\\DDCleaner\\sandbox\\dd-test" } ],
+    "exclude": [],
+    "inUsePolicy": "skip"
+  }
+]

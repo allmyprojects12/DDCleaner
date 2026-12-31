@@ -1,0 +1,19 @@
+<Configuration>
+  <!-- مجلدان للقراءة فقط: الأدوات + ملفات الاختبار. لا يمكن للـSandbox تعديل ملفاتك -->
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>E:\Dev\DDCleaner\publish\cli</HostFolder>
+      <SandboxFolder>C:\dd</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>E:\Dev\DDCleaner\sandbox</HostFolder>
+      <SandboxFolder>C:\ddr</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <Networking>Disable</Networking>
+  <LogonCommand>
+    <Command>powershell.exe -NoExit -Command "cd C:\dd; Write-Host 'DDCleaner Sandbox READY - C:\dd tools . C:\ddr tests' -ForegroundColor Green"</Command>
+  </LogonCommand>
+</Configuration>

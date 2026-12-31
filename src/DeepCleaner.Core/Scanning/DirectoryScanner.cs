@@ -60,9 +60,11 @@ public sealed class DirectoryScanner
         if (!_neverDelete.IsAllowed(root, rule.AllowUnderProtected))
             return;
 
-        var cutoffUtc = target.AgeDays is int days && days > 0
+        // إن لم تحدد القاعدة ageDays فلا حدّ عمري إطلاقًا.
+        // (خطأ سابق: كان MinValue فتُستبعد كل الملفات لأنها أحدث منه دائمًا)
+        DateTime? cutoffUtc = target.AgeDays is int days && days > 0
             ? DateTime.UtcNow - TimeSpan.FromDays(days)
-            : DateTime.MinValue;
+            : null;
 
         IEnumerable<string> files;
         try
@@ -86,7 +88,7 @@ public sealed class DirectoryScanner
                 var info = new FileInfo(file);
                 if (!info.Exists)
                     continue;
-                if (info.LastWriteTimeUtc > cutoffUtc)
+                if (cutoffUtc is DateTime cut && info.LastWriteTimeUtc > cut)
                     continue;
                 if (rule.IsExcluded(info.Name))
                     continue;
